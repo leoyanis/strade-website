@@ -451,6 +451,38 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
+    slug: 'pagefall',
+    tier: 'side',
+    // the app's own look: white paper, black ink and one colour, which belongs to the voice (pagefall.app, site.css)
+    brand: { bg: '#FFFFFF', surface: '#F5F5F6', text: '#171717', muted: '#6A6A6E', accent: '#FF4A2B', display: "ui-serif, 'New York', 'Newsreader', Georgia, serif", body: "-apple-system, BlinkMacSystemFont, 'Inter', system-ui, sans-serif", fontsHref: 'https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap', light: true, logo: '/images/work/pagefall/mark.svg' },
+    name: 'Pagefall',
+    client: 'My product',
+    kind: 'product',
+    year: '2026',
+    status: 'Launching',
+    summary: 'Any book to audiobook. It reads the books you already have aloud and lights up each word as it’s spoken. Free on iPhone and Mac.',
+    accent: '#FF4A2B',
+    cover: { type: 'image', src: '/images/work/pagefall/panel.webp', fit: 'cover', bg: '#0B0B0C' },
+    tags: ['Swift', 'SwiftUI', 'CloudKit', 'iPhone + Mac'],
+    problem:
+      'Most books never become audiobooks, and the ones that do are sold a second time. I wanted to listen to the books I already own and still see the page.',
+    built: [
+      'A reader that opens EPUB, PDF, MOBI, AZW3, FB2, Word, RTF, Markdown, HTML and plain text as clean text, with charts and pictures in their place',
+      'Voices that read aloud while each word lights up, and a tap on any word to jump there',
+      'Free voices that run on the device, unlimited and offline',
+      'Library, place and reading days in step between iPhone and Mac through iCloud',
+    ],
+    how:
+      'Fully native Swift and SwiftUI, one codebase for iPhone and Mac. The free voices run on the device and books travel through the reader’s own iCloud, so there is no account. Nicer voices are the only thing sold.',
+    gallery: [
+      { src: '/images/work/pagefall/s1.webp', alt: 'App Store screenshot: Any book to audiobook' },
+      { src: '/images/work/pagefall/s2.webp', alt: 'App Store screenshot: Read while you listen' },
+      { src: '/images/work/pagefall/s4.webp', alt: 'App Store screenshot: Charts stay with the words' },
+      { src: '/images/work/pagefall/s5.webp', alt: 'App Store screenshot: Every ebook and PDF together' },
+    ],
+    links: [{ label: 'pagefall.app', href: 'https://pagefall.app' }],
+  },
+  {
     slug: 'noteless',
     tier: 'side',
     brand: { bg: '#0E0E10', surface: '#17171A', text: '#E8E8ED', muted: '#8A8A93', accent: '#D4A574', display: "'Inter', system-ui, sans-serif", body: "'Inter', system-ui, sans-serif" },

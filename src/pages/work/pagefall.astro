@@ -1,0 +1,669 @@
+---
+import { projectSchema, projectCrumbs } from '../../data/seo';
+// Pagefall: branded side-quest case study.
+// The look follows the app and pagefall.app: white paper, black ink, a serif for the book (Apple's New York in the
+// app, so `ui-serif` first, Newsreader elsewhere) and one colour, the ribbon, which belongs to the voice.
+import Base from '../../layouts/Base.astro';
+import CaseNext from '../../components/CaseNext.astro';
+import Phone from '../../components/case/side-dark/Phone.astro';
+import { getProject } from '../../data/work';
+
+const p = getProject('pagefall')!;
+const img = (f: string) => `/images/work/pagefall/${f}`;
+const site = p.links?.[0]?.href ?? 'https://pagefall.app';
+
+// The page that reads itself: Walden, as in the app's own screenshots. Sentences, then words.
+const passage = [
+  'I went to the woods because I wished to live deliberately, to front only the essential facts of life, and see if I could not learn what it had to teach, and not, when I came to die, discover that I had not lived.',
+  'I did not wish to live what was not life, living is so dear; nor did I wish to practise resignation, unless it was quite necessary.',
+  'I wanted to live deep and suck out all the marrow of life.',
+].map((s) => s.split(' '));
+// where the voice stands before any script runs (and for good under reduced motion): "essential", as in the app
+const START = 13;
+
+const voices = [
+  { n: '01', name: 'Free local voice', plan: 'Free', line: 'Made on the iPhone or Mac. Unlimited, offline, for ever.' },
+  { n: '02', name: 'High quality voice', plan: 'Narrator', line: 'A larger voice on the device, or online voices.' },
+  { n: '03', name: 'True audiobook quality', plan: 'Narrator Audiobook', line: 'The finest voices, for the books that deserve them.' },
+];
+
+const formats = ['EPUB', 'PDF', 'MOBI', 'AZW3', 'FB2', 'Word', 'RTF', 'Markdown', 'HTML', 'Text'];
+
+const gallery = [
+  { src: 's1.webp', alt: 'App Store screenshot: Any book to audiobook', cap: 'The hook' },
+  { src: 's2.webp', alt: 'App Store screenshot: Read while you listen', cap: 'Listening' },
+  { src: 's4.webp', alt: 'App Store screenshot: Charts stay with the words', cap: 'Figures' },
+  { src: 's6.webp', alt: 'App Store screenshot: iPhone and Mac in step', cap: 'In step' },
+  { src: 's7.webp', alt: 'App Store screenshot: Watch your stack grow', cap: 'Stack' },
+];
+
+const notes = [
+  ['No account', 'Books, places and reading days travel through the reader’s own iCloud. There is nothing to sign up for.'],
+  ['Voices on the device', 'The free voices run on the iPhone or Mac itself, so listening costs nothing and works offline.'],
+  ['Paying never gates a book', 'Every book and every format is free. Nicer voices are the only thing sold.'],
+];
+---
+
+<Base
+  title={`${p.name}: case study | Yanis Schweizer`}
+  description={p.summary}
+  path="/work/pagefall"
+  pageType="article"
+  schema={projectSchema(p)}
+  crumbs={projectCrumbs(p)}
+  bare
+  navTheme={p.brand.light ? 'light' : 'dark'}
+  ogImage="/og/work-pagefall.png"
+>
+  <link slot="head" rel="preconnect" href="https://fonts.googleapis.com" />
+  <link slot="head" rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link slot="head" rel="stylesheet" href={p.brand.fontsHref} />
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <!-- the app icon's three falling cards (pagefall.app, icon.svg) -->
+      <symbol id="pf-mark" viewBox="0 0 100 100">
+        <g fill="#ff4a2b" fill-opacity=".7" stroke="#fff" stroke-opacity=".6">
+          <path d="M64.7 2.0L87.6 12.2C90.4 13.4 91.7 16.7 90.4 19.5L75.8 52.3C74.6 55.1 71.3 56.4 68.5 55.1L45.6 44.9C42.8 43.7 41.6 40.4 42.8 37.6L57.4 4.8C58.7 2.0 62.0 0.7 64.7 2.0Z"></path>
+          <path d="M39.6 25.5L64.5 27.7C67.6 27.9 69.8 30.7 69.6 33.7L66.4 69.5C66.2 72.5 63.5 74.8 60.4 74.5L35.5 72.3C32.4 72.1 30.2 69.3 30.4 66.3L33.6 30.5C33.8 27.5 36.5 25.2 39.6 25.5Z"></path>
+          <path d="M15.2 52.0L39.4 45.5C42.3 44.7 45.4 46.5 46.2 49.4L55.5 84.1C56.3 87.1 54.5 90.1 51.6 90.9L27.3 97.4C24.4 98.2 21.3 96.4 20.6 93.5L11.3 58.8C10.5 55.8 12.2 52.8 15.2 52.0Z"></path>
+        </g>
+      </symbol>
+      <symbol id="pf-iphone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.8"></rect><path d="M10.6 5.6h2.8"></path></symbol>
+      <symbol id="pf-mac" viewBox="0 0 24 24"><rect x="4.2" y="5" width="15.6" height="10.6" rx="1.7"></rect><path d="M1.8 18.7h20.4"></path></symbol>
+    </defs>
+  </svg>
+
+  <div class="pf">
+    <!-- ============================== HERO ============================== -->
+    <section class="pf-hero" aria-labelledby="pf-title">
+      <div class="pf-wrap pf-hero__inner">
+        <h1 id="pf-title" class="pf-hero__title">
+          <span class="pf-brand" data-hero-in>
+            <svg class="pf-brand__mark" aria-hidden="true"><use href="#pf-mark"></use></svg>
+            <span>Pagefall</span>
+          </span>
+          <span class="pf-display pf-hero__line" data-hero-in>Any book to audiobook.<em>Read while you listen.</em></span>
+        </h1>
+        <p class="pf-hero__lede" data-hero-in>
+          Open a book you already have. Pagefall reads it aloud and lights up each word as it’s spoken.
+        </p>
+        <ul class="pf-chips" data-hero-in>
+          <li>{p.client}</li>
+          <li>{p.year}</li>
+          <li class="pf-chips__for">
+            <svg aria-hidden="true"><use href="#pf-iphone"></use></svg>
+            <svg aria-hidden="true"><use href="#pf-mac"></use></svg>
+            iPhone and Mac
+          </li>
+          <li class="is-status"><i aria-hidden="true"></i>Launching on the App Store</li>
+        </ul>
+        <a class="pf-get" href={site} target="_blank" rel="noopener" data-hero-in>
+          <span>pagefall.app</span>
+          <span class="pf-get__for" aria-hidden="true">
+            <svg><use href="#pf-iphone"></use></svg>
+            <svg><use href="#pf-mac"></use></svg>
+          </span>
+        </a>
+
+        <div class="pf-duo" data-hero-duo>
+          <figure class="pf-mac" data-nav-theme="busy">
+            <img
+              src={img('mac-any.webp')}
+              alt="Pagefall on a Mac: a page of Meditations, the sentence being read shaded and the word “human” lit in orange"
+              width="1600"
+              height="960"
+              fetchpriority="high"
+            />
+          </figure>
+          <div class="pf-duo__phone" data-hero-phone>
+            <Phone
+              src={img('phone-read.webp')}
+              alt="Pagefall on an iPhone in the dark: a page of Walden, the word “essential” lit in orange above the play controls"
+              width={780}
+              height={1695}
+              priority
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== THE PAGE FOLLOWS THE VOICE ============================== -->
+    <section class="pf-read" aria-labelledby="pf-read-h">
+      <div class="pf-wrap pf-read__grid">
+        <div class="pf-read__text">
+          <p class="pf-over" data-reveal>Read while you listen</p>
+          <h2 id="pf-read-h" class="pf-display pf-h2" data-reveal>The page follows the voice.</h2>
+          <p data-reveal>
+            The sentence being read is shaded and the word being spoken is lit. Tap any word and the voice jumps there.
+          </p>
+        </div>
+
+        <div class="pf-sheet" data-reveal data-reader>
+          <p class="pf-sheet__head">Where I Lived, and What I Lived For</p>
+          <p class="pf-book" data-book>
+            {passage.map((words, si) => {
+              const before = passage.slice(0, si).reduce((n, s) => n + s.length, 0);
+              return (
+                <Fragment>
+                  <span class:list={['pf-s', before <= START && START < before + words.length && 'is-on']} data-s>
+                    {words.map((w, wi) => (
+                      <Fragment>
+                        <span class:list={['pf-w', before + wi === START && 'is-on']} data-w>{w}</span>{wi < words.length - 1 && ' '}
+                      </Fragment>
+                    ))}
+                  </span>{' '}
+                </Fragment>
+              );
+            })}
+          </p>
+          <div class="pf-bar">
+            <span class="pf-bar__chip">Walter</span>
+            <button type="button" class="pf-bar__play" data-toggle aria-label="Pause the reading" aria-pressed="false">
+              <svg viewBox="0 0 24 24" class="pf-bar__pause" aria-hidden="true"><rect x="7" y="5.5" width="3.4" height="13" rx="1.1"></rect><rect x="13.6" y="5.5" width="3.4" height="13" rx="1.1"></rect></svg>
+              <svg viewBox="0 0 24 24" class="pf-bar__go" aria-hidden="true"><path d="M8.5 5.6v12.8a.9.9 0 0 0 1.37.77l10.2-6.4a.9.9 0 0 0 0-1.54l-10.2-6.4a.9.9 0 0 0-1.37.77Z"></path></svg>
+            </button>
+            <span class="pf-bar__chip">1×</span>
+          </div>
+          <p class="pf-sheet__foot"><span>Walden, Henry David Thoreau</span><span>94</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== VOICES ============================== -->
+    <section class="pf-voices" aria-labelledby="pf-voices-h">
+      <div class="pf-wrap">
+        <header class="pf-voices__head">
+          <p class="pf-over" data-reveal>Free, for ever</p>
+          <h2 id="pf-voices-h" class="pf-display pf-h2" data-reveal>The app is free. <em>Nicer voices are the only thing sold.</em></h2>
+        </header>
+        <ol class="pf-tiers">
+          {voices.map((v) => (
+            <li class="pf-tier" data-reveal>
+              <span class="pf-tier__n pf-display">{v.n}</span>
+              <h3 class="pf-display">{v.name}</h3>
+              <p>{v.line}</p>
+              <span class="pf-tier__plan">{v.plan}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============================== BOOKS ============================== -->
+    <section class="pf-books" aria-labelledby="pf-books-h">
+      <div class="pf-wrap pf-books__grid">
+        <div class="pf-books__text">
+          <p class="pf-over" data-reveal>Your books</p>
+          <h2 id="pf-books-h" class="pf-display pf-h2" data-reveal>Bring a book you have.</h2>
+          <p data-reveal>
+            Pagefall has no store. Your own files open as clean text, and charts and pictures stay where they belong.
+          </p>
+          <ul class="pf-formats" aria-label="Formats it opens" data-reveal>
+            {formats.map((f) => <li>{f}</li>)}
+          </ul>
+        </div>
+        <div class="pf-books__phones">
+          <div class="pf-books__phone is-back" data-drift="-1">
+            <Phone
+              src={img('phone-chart.webp')}
+              alt="A PDF in Pagefall: a 1786 chart of trade with Denmark and Norway sits between the paragraphs that describe it"
+              width={780}
+              height={1695}
+            />
+          </div>
+          <div class="pf-books__phone is-front" data-drift="1">
+            <Phone
+              src={img('phone-every.webp')}
+              alt="Pagefall’s library: Meditations with 2 h 14 min left, then Walden, Pride and Prejudice and an atlas up next"
+              width={780}
+              height={1695}
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== IN STEP ============================== -->
+    <section class="pf-step" data-nav-theme="dark" aria-labelledby="pf-step-h">
+      <div class="pf-wrap">
+        <header class="pf-step__head">
+          <p class="pf-over" data-reveal>iPhone and Mac</p>
+          <h2 id="pf-step-h" class="pf-display pf-h2" data-reveal>Stop on your Mac. <em>Carry on from the same word.</em></h2>
+        </header>
+        <div class="pf-duo pf-duo--night" data-reveal>
+          <figure class="pf-mac">
+            <img
+              src={img('mac-step.webp')}
+              alt="Pride and Prejudice in Pagefall on a Mac at night, the word “last?” lit in orange"
+              width="1600"
+              height="960"
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
+          <div class="pf-duo__phone">
+            <Phone
+              src={img('phone-step.webp')}
+              alt="The same page on an iPhone, lit at the same word"
+              width={780}
+              height={1695}
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== GALLERY ============================== -->
+    <section class="pf-gallery" aria-labelledby="pf-gallery-h">
+      <div class="pf-wrap pf-gallery__head">
+        <div>
+          <p class="pf-over" data-reveal>The listing</p>
+          <h2 id="pf-gallery-h" class="pf-display pf-h2" data-reveal>One line, all the way to the App Store.</h2>
+        </div>
+        <p data-reveal>Pagefall is listed as <span>Pagefall: Audiobook Anything</span>. These are its App Store screenshots.</p>
+      </div>
+      <div class="pf-gallery__rail">
+        <ul class="pf-gallery__list">
+          {gallery.map((g, i) => (
+            <li class="pf-gallery__item">
+              <figure class="pf-store" data-nav-theme="busy">
+                <img src={img(g.src)} alt={g.alt} width="740" height="1608" loading="lazy" decoding="async" />
+              </figure>
+              <p class="pf-gallery__cap"><span>{String(i + 1).padStart(2, '0')}</span>{g.cap}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============================== HOW ============================== -->
+    <section class="pf-how" aria-labelledby="pf-how-h">
+      <div class="pf-wrap">
+        <header class="pf-how__head">
+          <p class="pf-over" data-reveal>How I built it</p>
+          <h2 id="pf-how-h" class="pf-display pf-h2" data-reveal>Native Swift, one codebase for iPhone and Mac.</h2>
+        </header>
+        <div class="pf-notes">
+          {notes.map(([k, d]) => (
+            <div data-reveal>
+              <p class="pf-notes__k pf-display">{k}</p>
+              <p>{d}</p>
+            </div>
+          ))}
+        </div>
+        <ul class="pf-stack" aria-label="Stack" data-reveal>
+          <li>Swift</li><li>SwiftUI</li><li>SwiftData</li><li>CloudKit</li><li>PDFKit</li><li>AVFoundation</li><li>StoreKit 2</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============================== CLOSE ============================== -->
+    <section class="pf-close">
+      <div class="pf-wrap pf-close__inner">
+        <svg class="pf-close__mark" aria-hidden="true" data-reveal><use href="#pf-mark"></use></svg>
+        <h2 class="pf-display pf-close__q" data-reveal>Press play on a book you own.</h2>
+        <p class="pf-close__p" data-reveal>Pagefall is launching on the App Store for iPhone and Mac.</p>
+        <a class="pf-get" href={site} target="_blank" rel="noopener" data-reveal>
+          <span>pagefall.app</span>
+          <span class="pf-get__for" aria-hidden="true">
+            <svg><use href="#pf-iphone"></use></svg>
+            <svg><use href="#pf-mac"></use></svg>
+          </span>
+        </a>
+      </div>
+    </section>
+  </div>
+
+  <CaseNext current="pagefall" />
+</Base>
+
+<style>
+  :global(body) { background: #fff; }
+  :global(#scroll-progress) { background: #FF4A2B; }
+
+  .pf {
+    --paper: #fff;
+    --paper-2: #F5F5F6;
+    --ink: #171717;
+    --quiet: #6A6A6E;
+    --line: rgba(0, 0, 0, .12);
+    --wash: rgba(23, 23, 23, .06);
+    --ribbon: #FF4A2B;
+    --serif: ui-serif, 'New York', 'Newsreader', 'Iowan Old Style', Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, 'Inter', system-ui, sans-serif;
+    --out: cubic-bezier(.2, .9, .3, 1);
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    overflow-x: clip;
+  }
+  .pf-wrap { max-width: 1140px; margin: 0 auto; padding: 0 24px; position: relative; }
+  .pf-display { font-family: var(--serif); font-weight: 600; letter-spacing: -0.02em; text-wrap: balance; }
+  .pf-display em { font-style: normal; color: var(--quiet); }
+  .pf-hero__line em, .pf-voices__head em, .pf-step__head em { display: block; text-wrap: balance; }
+  .pf-over { font-size: 11.5px; font-weight: 600; letter-spacing: 0.26em; text-transform: uppercase; color: var(--ribbon); }
+  .pf-h2 { margin-top: 18px; font-size: clamp(34px, 4.6vw, 58px); line-height: 1.08; max-width: 17ch; }
+
+  /* the download pill, as on pagefall.app: black, with the two devices it runs on */
+  .pf-get {
+    display: inline-flex; align-items: center; gap: 14px; min-height: 52px; padding: 0 20px 0 26px; border-radius: 999px;
+    background: var(--ink); color: #fff; font-weight: 600; font-size: 16.5px;
+    transition: transform .25s var(--out), box-shadow .25s;
+  }
+  .pf-get__for { display: flex; align-items: center; gap: 3px; padding-left: 13px; border-left: 1px solid rgba(255, 255, 255, .28); }
+  .pf-get__for svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; transition: transform .35s var(--out); }
+  @media (hover: hover) {
+    .pf-get:hover { box-shadow: 0 10px 28px rgba(0, 0, 0, .2); }
+    .pf-get:hover .pf-get__for svg { transform: translateY(-1.5px); }
+    .pf-get:hover .pf-get__for svg:last-child { transition-delay: .06s; }
+  }
+  .pf-get:active { transform: scale(.97); }
+
+  /* ============================== HERO ============================== */
+  .pf-hero { position: relative; z-index: 2; padding: 132px 0 0; text-align: center; }
+  .pf-hero::before {
+    content: ''; position: absolute; left: 50%; top: 0; width: min(1100px, 100%); height: 620px; transform: translateX(-50%);
+    background: radial-gradient(50% 50% at 50% 38%, rgba(255, 74, 43, .09), transparent 70%); pointer-events: none;
+  }
+  .pf-hero__inner { display: flex; flex-direction: column; align-items: center; }
+  .pf-hero__title { display: flex; flex-direction: column; align-items: center; gap: 28px; font-weight: 400; }
+  .pf-brand { display: inline-flex; align-items: center; gap: 10px; font: 600 19px var(--sans); letter-spacing: -.01em; color: var(--ink); }
+  .pf-brand__mark { width: 30px; height: 30px; }
+  .pf-hero__line { font-size: clamp(46px, 7vw, 96px); line-height: 1.04; letter-spacing: -0.028em; }
+  .pf-hero__lede { margin-top: 26px; max-width: 520px; font-size: 18px; line-height: 1.6; color: var(--quiet); }
+  .pf-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 28px; padding: 0; list-style: none; }
+  .pf-chips li {
+    display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 14px; border-radius: 999px;
+    border: 1px solid var(--line); background: rgba(255, 255, 255, .7); color: #3c3c40; font-size: 13px;
+  }
+  .pf-chips__for svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; margin-right: -5px; }
+  .pf-chips__for svg + svg { margin-right: 0; }
+  .pf-chips .is-status { color: #d63a1e; border-color: rgba(255, 74, 43, .32); }
+  .pf-chips .is-status i { width: 6px; height: 6px; border-radius: 50%; background: var(--ribbon); }
+  .pf-hero .pf-get { margin-top: 30px; }
+
+  /* a Mac window with an iPhone in front of it */
+  .pf-duo { position: relative; width: min(1000px, 100%); margin: 72px auto 0; container-type: inline-size; }
+  .pf-mac {
+    position: relative; margin: 0 9% 0 0; border-radius: 1.3cqw; overflow: hidden; background: #fff;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, .1), 0 2px 6px rgba(0, 0, 0, .05), 0 50px 100px -40px rgba(0, 0, 0, .34);
+  }
+  .pf-mac img { display: block; width: 100%; height: auto; }
+  .pf-duo__phone { position: absolute; right: 0; bottom: -9%; width: 23.5%; }
+  .pf-duo__phone :global(.sd-phone) {
+    --ph-bezel: #0c0c0d; --ph-ring: rgba(0, 0, 0, .5);
+    --ph-shadow: 0 40px 80px -30px rgba(0, 0, 0, .5), 0 12px 30px -12px rgba(0, 0, 0, .3);
+  }
+  .pf-hero .pf-duo { margin-bottom: 150px; }
+
+  /* ============================== READ ============================== */
+  .pf-read { padding: 130px 0 140px; background: var(--paper-2); border-top: 1px solid rgba(0, 0, 0, .06); border-bottom: 1px solid rgba(0, 0, 0, .06); }
+  .pf-read__grid { display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); gap: 80px; align-items: center; }
+  .pf-read__text p:not(.pf-over) { margin-top: 22px; font-size: 18px; line-height: 1.65; color: var(--quiet); max-width: 400px; }
+  .pf-read__text .pf-h2 { max-width: 13ch; }
+  .pf-sheet {
+    position: relative; padding: 34px 40px 22px; border-radius: 26px; background: #fff;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, .06), 0 40px 80px -44px rgba(0, 0, 0, .3);
+  }
+  .pf-sheet__head { font-size: 12px; color: var(--quiet); letter-spacing: .01em; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+  .pf-book { margin-top: 24px; font-family: var(--serif); font-size: clamp(19px, 1.9vw, 23px); line-height: 1.62; color: var(--ink); }
+  /* the sentence being read: a wash behind every line of it */
+  .pf-s { border-radius: 5px; padding: .14em 0; -webkit-box-decoration-break: clone; box-decoration-break: clone; transition: background-color .5s; }
+  .pf-s.is-on { background: var(--wash); }
+  /* the word being spoken: white on the ribbon. Drawn with a shadow, so lighting a word never moves the line. */
+  .pf-w { border-radius: 5px; cursor: pointer; transition: background-color .12s, color .12s, box-shadow .12s; }
+  .pf-w.is-on { background: var(--ribbon); color: #fff; box-shadow: 0 0 0 .16em var(--ribbon); }
+  .pf-bar { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 34px; }
+  .pf-bar__chip {
+    display: inline-flex; align-items: center; height: 38px; padding: 0 17px; border-radius: 999px; background: #fff;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, .07), 0 6px 18px rgba(0, 0, 0, .08); font-size: 14px; font-weight: 500; color: var(--ink);
+  }
+  .pf-bar__play {
+    width: 54px; height: 54px; border: 0; border-radius: 50%; background: var(--ribbon); color: #fff; cursor: pointer;
+    display: grid; place-items: center; box-shadow: 0 8px 22px rgba(255, 74, 43, .34); transition: transform .25s var(--out);
+  }
+  .pf-bar__play:active { transform: scale(.94); }
+  .pf-bar__play:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+  .pf-bar__play svg { grid-area: 1 / 1; width: 26px; height: 26px; fill: currentColor; }
+  .pf-bar__go { opacity: 0; }
+  .pf-bar__play[aria-pressed='true'] .pf-bar__pause { opacity: 0; }
+  .pf-bar__play[aria-pressed='true'] .pf-bar__go { opacity: 1; }
+  .pf-sheet__foot { display: flex; justify-content: space-between; gap: 20px; margin-top: 22px; font-size: 11.5px; color: var(--quiet); font-variant-numeric: tabular-nums; }
+
+  /* ============================== VOICES ============================== */
+  .pf-voices { padding: 140px 0; }
+  .pf-voices__head { display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .pf-voices__head .pf-h2 { max-width: 24ch; }
+  .pf-tiers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin: 68px 0 0; padding: 0; list-style: none; }
+  .pf-tier {
+    display: flex; flex-direction: column; align-items: flex-start; padding: 28px 28px 26px; border-radius: 24px;
+    background: var(--paper-2); border: 1px solid rgba(0, 0, 0, .05);
+  }
+  .pf-tier__n { font-size: 15px; font-weight: 400; font-style: italic; color: var(--ribbon); letter-spacing: 0; }
+  .pf-tier h3 { margin-top: 44px; font-size: 27px; line-height: 1.12; }
+  .pf-tier p { margin-top: 10px; margin-bottom: 26px; font-size: 15.5px; line-height: 1.55; color: var(--quiet); }
+  .pf-tier__plan {
+    margin-top: auto; display: inline-flex; align-items: center; height: 30px; padding: 0 13px; border-radius: 999px;
+    background: #fff; border: 1px solid var(--line); font-size: 12.5px; font-weight: 500; color: var(--ink);
+  }
+  .pf-tier:first-child .pf-tier__plan { background: var(--ink); border-color: var(--ink); color: #fff; }
+
+  /* ============================== BOOKS ============================== */
+  .pf-books { padding: 20px 0 150px; }
+  .pf-books__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 72px; align-items: center; }
+  .pf-books__text p:not(.pf-over) { margin-top: 22px; font-size: 18px; line-height: 1.65; color: var(--quiet); max-width: 440px; }
+  .pf-books__text .pf-h2 { max-width: 12ch; }
+  .pf-formats { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 32px; padding: 0; list-style: none; max-width: 440px; }
+  .pf-formats li, .pf-stack li {
+    height: 32px; padding: 0 14px; display: inline-flex; align-items: center; border-radius: 999px;
+    border: 1px solid var(--line); color: #3c3c40; font-size: 13px;
+  }
+  .pf-books__phones { position: relative; width: min(470px, 100%); justify-self: center; aspect-ratio: 470 / 620; }
+  .pf-books__phone { position: absolute; width: 54%; }
+  .pf-books__phone.is-back { right: 0; top: 0; }
+  .pf-books__phone.is-front { left: 0; bottom: 0; }
+  .pf-books__phone :global(.sd-phone) {
+    --ph-bezel: #0c0c0d; --ph-ring: rgba(0, 0, 0, .5);
+    --ph-shadow: 0 40px 80px -34px rgba(0, 0, 0, .42), 0 10px 26px -12px rgba(0, 0, 0, .22);
+  }
+
+  /* ============================== IN STEP ============================== */
+  .pf-step { padding: 140px 0 190px; background: #000; color: #E2E2E2; }
+  .pf-step__head { display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .pf-step__head .pf-h2 { max-width: 24ch; color: #F2F2F2; }
+  .pf-step .pf-display em { color: #98989E; }
+  .pf-duo--night .pf-mac { background: #000; box-shadow: 0 0 0 1px rgba(255, 255, 255, .16), 0 0 120px rgba(255, 74, 43, .1); }
+  .pf-duo--night .pf-duo__phone :global(.sd-phone) {
+    --ph-bezel: #1b1b1d; --ph-ring: rgba(255, 255, 255, .22); --ph-shadow: 0 40px 80px -20px rgba(0, 0, 0, .9);
+  }
+
+  /* ============================== GALLERY ============================== */
+  .pf-gallery { padding: 140px 0 120px; }
+  .pf-gallery__head { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 48px; align-items: end; }
+  .pf-gallery__head > p { font-size: 17px; line-height: 1.65; color: var(--quiet); padding-bottom: 8px; }
+  .pf-gallery__head > p span { color: var(--ink); font-weight: 500; white-space: nowrap; }
+  .pf-gallery__rail { margin-top: 70px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .pf-gallery__rail::-webkit-scrollbar { display: none; }
+  .pf-gallery__list {
+    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 22px; max-width: 1188px;
+    margin: 0 auto; padding: 0 24px 50px; list-style: none;
+  }
+  .pf-gallery__item { display: flex; flex-direction: column; }
+  .pf-gallery__item:nth-child(even) { margin-top: 56px; }
+  .pf-store {
+    position: relative; margin: 0; border-radius: 22px; overflow: hidden; aspect-ratio: 740 / 1608; background: var(--paper-2);
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, .08), 0 36px 70px -40px rgba(0, 0, 0, .4);
+  }
+  .pf-store img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .pf-gallery__cap { margin-top: 16px; display: flex; gap: 10px; align-items: baseline; font-size: 13.5px; color: var(--quiet); }
+  .pf-gallery__cap span { font-family: var(--serif); font-size: 15px; color: var(--ribbon); font-style: italic; }
+
+  /* ============================== HOW ============================== */
+  .pf-how { padding: 130px 0 120px; background: var(--paper-2); border-top: 1px solid rgba(0, 0, 0, .06); }
+  .pf-how__head .pf-h2 { max-width: 18ch; }
+  .pf-notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 64px; }
+  .pf-notes > div { padding-top: 20px; border-top: 1px solid var(--ink); }
+  .pf-notes__k { font-size: 22px; letter-spacing: -.01em; }
+  .pf-notes p:not(.pf-notes__k) { margin-top: 10px; font-size: 15.5px; line-height: 1.6; color: var(--quiet); }
+  .pf-stack { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 48px; padding: 0; list-style: none; }
+  .pf-stack li { background: #fff; }
+
+  /* ============================== CLOSE ============================== */
+  .pf-close { position: relative; padding: 160px 0 170px; text-align: center; overflow: hidden; }
+  .pf-close::before {
+    content: ''; position: absolute; left: 50%; bottom: -260px; width: min(1100px, 100%); height: 620px; transform: translateX(-50%);
+    background: radial-gradient(50% 50% at 50% 50%, rgba(255, 74, 43, .1), transparent 70%); pointer-events: none;
+  }
+  .pf-close__inner { display: flex; flex-direction: column; align-items: center; }
+  .pf-close__mark { width: 68px; height: 68px; }
+  .pf-close__q { margin-top: 30px; font-size: clamp(42px, 6.4vw, 88px); line-height: 1.04; letter-spacing: -0.028em; max-width: 13ch; }
+  .pf-close__p { margin-top: 26px; font-size: 18px; color: var(--quiet); max-width: 520px; line-height: 1.6; }
+  .pf-close .pf-get { margin-top: 34px; }
+
+  /* ============================== RESPONSIVE ============================== */
+  @media (max-width: 1023px) {
+    .pf-read__grid, .pf-books__grid { grid-template-columns: 1fr; gap: 56px; }
+    .pf-read__text .pf-h2, .pf-books__text .pf-h2 { max-width: 17ch; }
+    .pf-read__text p:not(.pf-over), .pf-books__text p:not(.pf-over), .pf-formats { max-width: 520px; }
+    .pf-tiers { grid-template-columns: 1fr; gap: 14px; }
+    .pf-tier h3 { margin-top: 22px; }
+    .pf-notes { grid-template-columns: 1fr; gap: 26px; }
+    .pf-gallery__head { grid-template-columns: 1fr; gap: 18px; }
+    .pf-gallery__rail { scroll-snap-type: x mandatory; scroll-padding: 0 24px; }
+    .pf-gallery__list { display: flex; gap: 18px; max-width: none; width: max-content; }
+    .pf-gallery__item { width: 250px; scroll-snap-align: start; }
+    .pf-gallery__item:nth-child(even) { margin-top: 0; }
+  }
+  @media (max-width: 767px) {
+    .pf-wrap { padding: 0 20px; }
+    .pf-hero { padding-top: 112px; }
+    .pf-hero__title { gap: 22px; }
+    .pf-brand { font-size: 17px; }
+    .pf-brand__mark { width: 26px; height: 26px; }
+    .pf-hero__line { font-size: clamp(38px, 11.4vw, 52px); }
+    .pf-hero__lede { font-size: 16.5px; }
+    .pf-chips li { height: 30px; font-size: 12.5px; padding: 0 12px; }
+    .pf-duo { margin-top: 52px; }
+    .pf-mac { margin-right: 0; border-radius: 2.4cqw; }
+    .pf-duo__phone { right: 4%; bottom: -46%; width: 37%; }
+    .pf-hero .pf-duo { margin-bottom: 200px; }
+    .pf-read, .pf-voices, .pf-gallery, .pf-how { padding-top: 96px; padding-bottom: 96px; }
+    .pf-books { padding: 0 0 100px; }
+    .pf-read__text p:not(.pf-over), .pf-books__text p:not(.pf-over), .pf-gallery__head > p, .pf-close__p { font-size: 16.5px; }
+    .pf-sheet { padding: 26px 22px 18px; border-radius: 22px; }
+    .pf-book { font-size: 18.5px; line-height: 1.6; }
+    .pf-tiers { margin-top: 44px; }
+    .pf-tier { padding: 24px 22px 22px; }
+    .pf-tier h3 { font-size: 24px; }
+    .pf-step { padding: 96px 0 200px; }
+    .pf-step .pf-duo { margin-top: 48px; }
+    .pf-gallery__head > p span { white-space: normal; }
+    .pf-gallery__rail { margin-top: 40px; scroll-padding: 0 20px; }
+    .pf-gallery__list { gap: 16px; padding: 0 20px 30px; }
+    .pf-gallery__item { width: 62vw; max-width: 250px; }
+    .pf-notes { margin-top: 44px; }
+    .pf-close { padding: 110px 0 120px; }
+  }
+</style>
+
+<script>
+  (async () => {
+    const root = document.querySelector<HTMLElement>('.pf');
+    if (!root) return;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // ---------- the page that reads itself: one word lit at a time, its sentence shaded ----------
+    const reader = root.querySelector<HTMLElement>('[data-reader]');
+    const words = Array.from(root.querySelectorAll<HTMLElement>('[data-w]'));
+    const sentences = Array.from(root.querySelectorAll<HTMLElement>('[data-s]'));
+    const toggle = root.querySelector<HTMLButtonElement>('[data-toggle]');
+    let at = Math.max(0, words.findIndex((w) => w.classList.contains('is-on')));
+    let timer: number | undefined;
+    let paused = reduce;
+    let seen = false;
+    const light = (i: number) => {
+      words[at]?.classList.remove('is-on');
+      at = (i + words.length) % words.length;
+      const w = words[at];
+      w.classList.add('is-on');
+      const s = w.closest('[data-s]');
+      sentences.forEach((el) => el.classList.toggle('is-on', el === s));
+    };
+    // a spoken word takes about as long as it is, and the voice breathes at a comma and at a full stop
+    const hold = (w: HTMLElement) => {
+      const t = w.textContent ?? '';
+      return 150 + t.length * 44 + (/[.;]$/.test(t) ? 520 : /,$/.test(t) ? 240 : 0);
+    };
+    const stop = () => { window.clearTimeout(timer); timer = undefined; };
+    const run = () => {
+      stop();
+      if (paused || !seen) return;
+      timer = window.setTimeout(() => { light(at + 1); run(); }, hold(words[at]));
+    };
+    const setPaused = (v: boolean) => {
+      paused = v;
+      toggle?.setAttribute('aria-pressed', String(v));
+      toggle?.setAttribute('aria-label', v ? 'Carry on reading' : 'Pause the reading');
+      run();
+    };
+    setPaused(paused);
+    toggle?.addEventListener('click', () => setPaused(!paused));
+    words.forEach((w, i) => w.addEventListener('click', () => { light(i); run(); }));
+    if (reader) {
+      new IntersectionObserver((entries) => {
+        seen = entries.some((e) => e.isIntersecting);
+        run();
+      }, { threshold: 0.35 }).observe(reader);
+    }
+    document.addEventListener('visibilitychange', () => (document.hidden ? stop() : run()));
+
+    if (reduce) return;
+
+    try {
+      const { gsap } = await import('gsap');
+      const { ScrollTrigger } = await import('gsap/ScrollTrigger');
+      gsap.registerPlugin(ScrollTrigger);
+      const ease = 'power3.out';
+
+      // ---------- hero: the words settle, then the two devices rise ----------
+      gsap.from('[data-hero-in]', { opacity: 0, y: 16, duration: 1.1, stagger: 0.1, ease, delay: 0.1 });
+      gsap.from('[data-hero-duo] .pf-mac', { opacity: 0, y: 60, duration: 1.4, ease, delay: 0.45 });
+      gsap.from('[data-hero-phone]', { opacity: 0, y: 110, duration: 1.5, ease, delay: 0.65 });
+      // the phone drifts a little ahead of the window as the page moves
+      gsap.to('[data-hero-phone]', {
+        yPercent: -9, ease: 'none',
+        scrollTrigger: { trigger: '.pf-hero .pf-duo', start: 'top bottom', end: 'bottom top', scrub: 1 },
+      });
+
+      // ---------- reveals ----------
+      root.querySelectorAll<HTMLElement>('[data-reveal]').forEach((el) => {
+        gsap.from(el, { opacity: 0, y: 22, duration: 1.1, ease, scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
+      });
+
+      // ---------- the two book phones pass each other ----------
+      root.querySelectorAll<HTMLElement>('[data-drift]').forEach((el) => {
+        const d = Number(el.dataset.drift);
+        gsap.fromTo(el, { y: 26 * d }, {
+          y: -26 * d, ease: 'none',
+          scrollTrigger: { trigger: '.pf-books__phones', start: 'top bottom', end: 'bottom top', scrub: 1.2 },
+        });
+      });
+
+      // ---------- gallery drifts ----------
+      if (window.innerWidth >= 1024) {
+        root.querySelectorAll<HTMLElement>('.pf-gallery__item').forEach((el, i) => {
+          gsap.fromTo(el, { y: 30 + (i % 2) * 24 }, {
+            y: -16 - (i % 2) * 24, ease: 'none',
+            scrollTrigger: { trigger: '.pf-gallery', start: 'top bottom', end: 'bottom top', scrub: 1.2 },
+          });
+        });
+      }
+
+      window.addEventListener('load', () => ScrollTrigger.refresh());
+    } catch {
+      /* the page is complete without motion */
+    }
+  })();
+</script>

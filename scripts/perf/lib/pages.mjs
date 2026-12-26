@@ -14,6 +14,7 @@ export const PAGES = {
   fallow: { path: '/work/fallow' },
   kleus: { path: '/work/kleus' },
   noteless: { path: '/work/noteless' },
+  pagefall: { path: '/work/pagefall' },
   'outreach-crm': { path: '/work/outreach-crm' },
   playivity: { path: '/work/playivity' },
   sequenced: { path: '/work/sequenced' },
@@ -24,7 +25,7 @@ export const PAGES = {
   control: { path: '/__perf/control', sections: ['main'] },
 };
 // the code each case study runs (for the scrub list)
-for (const k of ['atlas', 'vaultt', 'endless-pursuit', 'fallow', 'kleus', 'noteless', 'outreach-crm', 'playivity', 'sequenced', 'youcook']) {
+for (const k of ['atlas', 'vaultt', 'endless-pursuit', 'fallow', 'kleus', 'noteless', 'outreach-crm', 'pagefall', 'playivity', 'sequenced', 'youcook']) {
   PAGES[k].files = [`src/pages/work/${k}.astro`, `src/components/case/${k}`, 'src/layouts/Base.astro', ...(k === 'atlas' ? ['src/scripts', 'src/components/atlas'] : []), ...(k === 'vaultt' ? ['src/components/vaultt'] : []), ...(k === 'endless-pursuit' ? ['src/components/ep'] : [])];
 }
-export const CASE_STUDIES = ['atlas', 'vaultt', 'endless-pursuit', 'fallow', 'kleus', 'noteless', 'outreach-crm', 'playivity', 'sequenced', 'youcook'];
+export const CASE_STUDIES = ['atlas', 'vaultt', 'endless-pursuit', 'fallow', 'kleus', 'noteless', 'outreach-crm', 'pagefall', 'playivity', 'sequenced', 'youcook'];
