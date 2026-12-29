@@ -520,10 +520,11 @@ export const SIDE_QUESTS = PROJECTS.filter((p) => p.tier === 'side');
 
 /** Bragging numbers for the top of /work. Update by hand. */
 export const STATS = [
-  // Yanis approved both on 2026-11-07. Tokens: Claude Code's own /stats total to 5 Nov plus what the session
-  // logs show since. Hours: the 2,043 he gave on 7 Oct plus 546 active session hours logged since then.
-  { value: 112.5, suffix: 'B', decimals: 1, label: 'tokens through Claude' },
-  { value: 2589, suffix: 'h', decimals: 0, label: 'in Claude Code' },
+  // Updated 2026-12-29. Tokens: the 112.5B shown before, plus 49.9B in the session logs since 8 Nov (each message
+  // counted once), plus about 20B Yanis used on a friend's account (his figure). Hours: the 2,043 he gave on 7 Oct plus
+  // 661 since, measured on the clock (breaks over 30 minutes left out, sessions running side by side counted once).
+  { value: 182, suffix: 'B', decimals: 0, label: 'tokens through Claude' },
+  { value: 2704, suffix: 'h', decimals: 0, label: 'in Claude Code' },
   { value: 200, prefix: '~', suffix: 'h', decimals: 0, label: 'in Codex' },
   // Yanis 2026-11-09, his words: "6+ figs made by my platforms" (Vaultt alone has made over six figures in revenue;
   // the other products' revenue is unknown, so the claim rests on Vaultt). Replaced the users stat. `static` keeps it
