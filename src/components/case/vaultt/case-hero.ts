@@ -4,7 +4,7 @@
  * Builder 1's engine (../../vaultt/network.ts, 'world' look) does the drawing and the physics; this file
  * only places the hub, shields the copy and plays the beats on a clock:
  *   0.1 s to 2.3 s  the ties draw out of the icon, strongest first, and the people bloom in
- *   0.6 s to 3.5 s  the crowd of builders joins in waves from the middle out, while 23.7k lands on its reels
+ *   0.6 s to 3.5 s  the crowd of builders joins in waves from the middle out, while 13.2k lands on its reels
  *   1.8 s on        a few suggestions are tied in, then a handful of pulses keep it alive
  * The intro plays once and is skipped when the page opens below the hero. As the hero scrolls away the
  * network calms (dims), so the next section starts from a quiet navy.

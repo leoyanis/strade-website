@@ -35,7 +35,7 @@ export function makeReels(el: HTMLElement): Reels {
     pos: NaN,
   }));
   const unit = el.querySelector<HTMLElement>('.vn__sym--unit');
-  // the fixed symbols between digits (the '.' of 23.7k, the ',' of 1,500+) fade in with the first digits.
+  // the fixed symbols between digits (the '.' of 13.2k, the ',' of 1,500+) fade in with the first digits.
   // Left alone they showed at full strength before any digit did: a lone "," over the label on a fast scroll
   const syms = Array.from(el.querySelectorAll<HTMLElement>('.vn__sym:not(.vn__sym--unit)'));
   let symOp = '';

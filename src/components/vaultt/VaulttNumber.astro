@@ -35,7 +35,7 @@ let k = 0;
 let lastPlace = 1;
 for (const ch of text) {
   if (/[0-9]/.test(ch)) {
-    // 1,200 gives 1000, 100, 10, 1; 23.7 gives 10, 1, 0.1
+    // 1,200 gives 1000, 100, 10, 1; 13.2 gives 10, 1, 0.1
     const place = Math.pow(10, digitsBefore - 1 - k);
     parts.push({ t: 'digit', d: Number(ch), place });
     lastPlace = place;

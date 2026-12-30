@@ -67,13 +67,13 @@ export interface VaulttNumber {
 /**
  * Every Vaultt number on the site lives here (homepage section, wheel card, metrics, case study),
  * so a number changes in one edit. Read-only from Vaultt's production database on 2026-11-07 and
- * rounded down, never up. Exception: `builders` is Yanis's headline figure (23.7k, confirmed by Yanis
- * 2026-11-07); the users table held 13,239 accounts that day (`accounts`).
+ * rounded down, never up. `builders` is the users table (13,239 accounts, `accounts`); Yanis, 2026-12-30:
+ * use the database number.
  * It sits above PROJECTS because the Vaultt entry reads it.
  */
 export const VAULTT_NUMBERS = {
   asOf: '2026-11-07',
-  builders: { value: 23.7, decimals: 1, suffix: 'k', display: '23.7k', label: 'builders' },
+  builders: { value: 13.2, decimals: 1, suffix: 'k', display: '13.2k', label: 'builders', exact: 13239 },
   projects: { value: 1200, decimals: 0, suffix: '+', display: '1,200+', label: 'projects shared', exact: 1270 },
   feedback: { value: 3000, decimals: 0, suffix: '+', display: '3,000+', label: 'feedback messages', exact: 3100 },
   connections: { value: 1500, decimals: 0, suffix: '+', display: '1,500+', label: 'connection requests', exact: 1567 },
